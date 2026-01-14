@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+  analyzer1:
+    build:
+      context: .
+    container_name: analyzer1
+    volumes:
+      - ./urls_list_part_1.txt:/app/urls_list.txt
+      - ./output1.json:/app/output.json
+    command: ["python", "script.py", "/app/urls_list.txt", "/app/output.json"]
+
+  analyzer2:
+    build:
+      context: .
+    container_name: analyzer2
+    volumes:
+      - ./urls_list_part_2.txt:/app/urls_list.txt
+      - ./output2.json:/app/output.json
+    command: ["python", "script.py", "/app/urls_list.txt", "/app/output.json"]
+
+  analyzer3:
+    build:
+      context: .
+    container_name: analyzer3
+    volumes:
+      - ./urls_list_part_3.txt:/app/urls_list.txt
+      - ./output3.json:/app/output.json
+    command: ["python", "script.py", "/app/urls_list.txt", "/app/output.json"]
+
